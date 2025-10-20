@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị sản phẩm</title>
+  <link rel="stylesheet" href="admin.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+  <!-- ==== BANNER ==== -->
+   <div class="container1">
+        <header>
+            <div class="left">
+                <img src="img/logo (1).webp" alt="TRBONK STORE" class="logo">
+                <span class="store-name">TRBONK STORE</span>
+            </div>
+            <!-- Icon user ở góc phải -->
+<div class="user-icon" id="userIcon">
+  👤
+</div>
+
+<!-- Hộp đăng nhập ẩn -->
+<div class="login-modal" id="loginModal">
+  <div class="login-box">
+    <span class="close" id="closeModal">&times;</span>
+    <h2>Đăng nhập quản trị viên</h2>
+    <form id="loginForm">
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Nhập email" required>
+
+      <label for="password">Mật khẩu:</label>
+      <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+
+      <button type="submit" class="btn-login">Đăng nhập</button>
+      <p class="register-link">Chưa có tài khoản? <a href="#" id="showRegister">Đăng ký ngay!</a></p>
+    </form>
+  </div>
+</div>
+
+        
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm sản phẩm...">
+       
+
+            </div>
+        <div class="right">
+            <ul>
+                <li><a href="index.html">Trở về trang chủ</a></li>
+
+            </ul>
+        </div>
+
+        </header>
+
+  <!-- ==== KHU VỰC ADMIN ==== -->
+  <section id="adminSection" class="container">
+    <div class="top-bar">
+      <h2>Danh sách sản phẩm</h2>
+      <button id="btnAdd" class="btn-primary">➕ Thêm sản phẩm</button>
+    </div>
+
+    <!-- Form thêm/sửa -->
+    <form id="formProduct" class="card" style="display:none;">
+      <h3 id="formTitle">Thêm sản phẩm mới</h3>
+      <input type="hidden" id="id">
+
+      <div class="form-group">
+        <label>Tên sản phẩm:</label>
+        <input type="text" id="name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Giá (VNĐ):</label>
+        <input type="number" id="price" required>
+      </div>
+
+      <div class="form-group">
+        <label>Ảnh (URL):</label>
+        <input type="text" id="image" required>
+      </div>
+
+      <div class="form-group">
+        <label>Danh mục:</label>
+        <input type="text" id="category" required>
+      </div>
+
+      <div class="form-group">
+        <label>Nổi bật:</label>
+        <select id="hot">
+          <option value="true">Có</option>
+          <option value="false">Không</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Mô tả:</label>
+        <textarea id="description" rows="3"></textarea>
+      </div>
+
+      <div class="form-btns">
+        <button type="submit" class="btn-success">💾 Lưu</button>
+        <button type="button" id="btnCancel" class="btn-secondary">❌ Hủy</button>
+      </div>
+    </form>
+
+    <!-- Bảng sản phẩm -->
+    <div class="table-box">
+      <table id="productTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Ảnh</th>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Danh mục</th>
+            <th>Nổi bật</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Quản trị sản phẩm - Thiết kế bởi <b>Admin Team</b></p>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng</title>
+  <link rel="stylesheet" href="style.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px auto;
+      width: 80%;
+      color: #333;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background: #f2f2f2;
+    }
+    img {
+      width: 80px;
+      border-radius: 8px;
+    }
+    button {
+      padding: 6px 10px;
+      margin: 0 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-remove {
+      background: #ff5c5c;
+      color: #fff;
+    }
+    .btn-qty {
+      background: #4CAF50;
+      color: #fff;
+    }
+    #total {
+      text-align: right;
+      font-size: 18px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    #back {
+      margin-top: 30px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: white;
+      background: #007bff;
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+    #back:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Giỏ hàng của bạn</h2>
+
+  <div id="cart-container"></div>
+  <div id="total"></div>
+
+  <a id="back" href="index.html">← Tiếp tục mua hàng</a>
+
+  <script>
+    // --- Load giỏ hàng từ localStorage ---
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    const cartContainer = document.getElementById('cart-container');
+    const totalDiv = document.getElementById('total');
+
+    // --- Hàm hiển thị giỏ hàng ---
+    function renderCart() {
+      if (cart.length === 0) {
+        cartContainer.innerHTML = "<p>Giỏ hàng trống!</p>";
+        totalDiv.textContent = "";
+        return;
+      }
+
+      let html = `
+        <table>
+          <tr>
+            <th>Hình</th>
+            <th>Tên sản phẩm</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th>Hành động</th>
+          </tr>
+      `;
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        html += `
+          <tr>
+            <td><img src="${item.image}" alt="${item.name}"></td>
+            <td>${item.name}</td>
+            <td>${item.price.toLocaleString()} đ</td>
+            <td>
+              <button class="btn-qty" onclick="updateQty(${index}, -1)">-</button>
+              ${item.quantity}
+              <button class="btn-qty" onclick="updateQty(${index}, 1)">+</button>
+            </td>
+            <td>${itemTotal.toLocaleString()} đ</td>
+            <td>
+              <button class="btn-remove" onclick="removeItem(${index})">Xóa</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      html += "</table>";
+      cartContainer.innerHTML = html;
+      totalDiv.textContent = "Tổng tiền: " + total.toLocaleString() + " đ";
+    }
+
+    // --- Xóa sản phẩm ---
+    function removeItem(index) {
+      if (confirm("Bạn có chắc muốn xóa sản phẩm này?")) {
+        cart.splice(index, 1);
+        saveCart();
+        renderCart();
+      }
+    }
+
+    // --- Cập nhật số lượng ---
+    function updateQty(index, change) {
+      cart[index].quantity += change;
+      if (cart[index].quantity <= 0) {
+        removeItem(index);
+      } else {
+        saveCart();
+        renderCart();
+      }
+    }
+
+    // --- Lưu giỏ hàng vào localStorage ---
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    // --- Hiển thị khi mở trang ---
+    renderCart();
+    //Tự tạo ra render và header gắn vào tất cả các trang
+
+const headerHTML = `
+    <div class="container1">
+        <header>
+            <div class="left">
+                <img src="img/logo (1).webp" alt="TRBONK STORE" class="logo">
+                <span class="store-name">TRBONK STORE</span>
+            </div>
+        
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm sản phẩm...">
+        <a href="cart.html" class="cart-icon" id="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+
+            </div>
+        
+            <div class="right">
+                <nav>Hotline: <a href="tel:0344198377">0344.198.377</a></nav>
+                <ul>
+                    <li><a href="dangkihtml.html">Đăng Kí</a></li>
+                    <li><a href="dangnhaphtmkl.html">Đăng Nhập</a></li>
+                    <li><a href="contact.html">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </header>
+        
+        
+    
+        <section class="banner">
+            <div class="banner-container">
+                <div class="banner-slide">
+                    <img src="img/bn6.jpg" alt="Banner 1">
+                </div>
+                <div class="banner-slide">
+                    <img src="img/bn4.jpg" alt="Banner 2">
+                </div>
+                <div class="banner-slide">
+                    <img src="img/bn3.jpg" alt="Banner 3">
+                </div>
+   
+            </div>
+            <button class="prev" onclick="plusSlides(-1)">&#10094;</button>
+            <button class="next" onclick="plusSlides(1)">&#10095;</button>
+                </section> <!-- Banner -->
+
+    <!-- Menu dưới banner -->
+    <nav class="main-menu">
+      <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="product.html">Sản phẩm</a></li>
+        <li><a href="laptop.html">Laptop</a></li>
+        <li><a href="dienthoai.html">Điện thoại</a></li>
+        <li><a href="contact.html">Liên hệ</a></li>
+      </ul>
+    </nav>
+
+        </section>
+        
+`;
+
+const header = document.createElement('div');
+header.innerHTML = headerHTML;
+document.body.prepend(header);
+//  TẠO FOOTER 
+const footerHTML = `
+<footer>
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>Về chúng tôi</h3>
+      <p>TRBONK STORE - Cửa hàng công nghệ uy tín, mang đến sản phẩm chính hãng.</p>
+    </div>
+    <div class="footer-column">
+      <h3>Liên hệ</h3>
+      <p>Hotline: <a href="tel:0344198377">0344.198.377</a></p>
+      <p>Email: <a href="mailto:contact@trbonkstore.com">contact@trbonkstore.com</a></p>
+    </div>
+    <div class="footer-column">
+      <h3>Hỗ trợ</h3>
+      <p><a href="#">Chính sách bảo hành</a></p>
+      <p><a href="#">Chính sách đổi trả</a></p>
+      <p><a href="#">Câu hỏi thường gặp</a></p>
+    </div>
+    <div class="footer-column">
+      <h3>Kết nối</h3>
+      <p><a href="#">Facebook</a></p>
+      <p><a href="#">Instagram</a></p>
+      <p><a href="#">YouTube</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 TRBONK STORE. All rights reserved.
+  </div>
+</footer>
+`;
+
+const footer = document.createElement('div');
+footer.innerHTML = footerHTML;
+document.body.appendChild(footer);
+
+
+//banner 3s/
+ 
+   let slideIndex = 0;
+let slides;
+
+function showSlides() {
+    slides = document.querySelectorAll(".banner-slide");
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1; }
+    slides[slideIndex - 1].style.display = "block";
+    setTimeout(showSlides, 3000); // Tự động chuyển slide sau 3 giây
+}
+
+function plusSlides(n) {
+    slideIndex += n;
+    if (slideIndex > slides.length) { slideIndex = 1; }
+    if (slideIndex < 1) { slideIndex = slides.length; }
+    updateSlides();
+}
+
+function updateSlides() {
+    slides.forEach(slide => slide.style.display = "none");
+    slides[slideIndex - 1].style.display = "block";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    slides = document.querySelectorAll(".banner-slide");
+    showSlides();
+});
+
+
+
+  </script>
+
+</body>
+</html>

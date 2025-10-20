@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style2.css">
+  <title>Danh sách sản phẩm</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<div class="filter-bar">
+  <label>Màu:
+    <select>
+      <option value="">Tất cả</option>
+      <option value="den">Đen</option>
+      <option value="trang">Trắng</option>
+      <option value="do">Đỏ</option>
+      <option value="xanh">Xanh</option>
+    </select>
+  </label>
+
+  <label>Kiểu:
+    <select>
+      <option value="">Tất cả</option>
+      <option value="laptop">Laptop</option>
+      <option value="dienthoai">Điện thoại</option>
+      <option value="tablet">Tablet</option>
+    </select>
+  </label>
+
+  <label>Bộ sưu tập:
+    <select>
+      <option value="">Tất cả</option>
+      <option value="moi">Hàng mới</option>
+      <option value="noibat">Nổi bật</option>
+      <option value="giamgia">Giảm giá</option>
+    </select>
+  </label>
+
+  <label>Giá:
+    <select>
+      <option value="">Tất cả</option>
+      <option value="duoi5">Dưới 5 triệu</option>
+      <option value="5-10">5 - 10 triệu</option>
+      <option value="10-20">10 - 20 triệu</option>
+      <option value="tren20">Trên 20 triệu</option>
+    </select>
+  </label>
+
+  <label>Sắp xếp:
+    <select>
+      <option value="banchay">Bán chạy nhất</option>
+      <option value="moinhat">Mới nhất</option>
+      <option value="giathap">Giá thấp → cao</option>
+      <option value="giacao">Giá cao → thấp</option>
+    </select>
+  </label>
+
+  <label>
+    <input type="checkbox" checked> Còn hàng
+  </label>
+</div>
+
+<h1>Tất cả sản phẩm</h1>
+<div id="all-product"></div>
+<div class="pagination">
+  <a href="#" class="active">1</a>
+  <a href="#">2</a>
+  <a href="#">3</a>
+  <a href="#">...</a>
+  <a href="#">14</a>
+  <a href="#">></a>
+</div>
+
+
+  
+  <script src="main.js"></script>
+</body>
+</html>
